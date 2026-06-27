@@ -1,0 +1,229 @@
+.step__heading {
+    margin: 0 0 4px;
+    font-size: 20px;
+    color: var(--color-primary);
+}
+
+.step__desc {
+    margin: 0 0 var(--space-5);
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.grid {
+    display: grid;
+    gap: var(--space-4);
+}
+
+.grid-1 {
+    grid-template-columns: 1fr;
+}
+
+.grid-2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field--full {
+    grid-column: 1 / -1;
+}
+
+.field label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--color-text);
+}
+
+.field .req {
+    color: var(--color-error);
+}
+
+.muted {
+    color: var(--color-muted);
+    font-weight: 400;
+}
+
+.field input,
+.field select,
+.field textarea {
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--color-text);
+    padding: 11px 13px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    width: 100%;
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(139, 30, 77, 0.12);
+}
+
+.field.invalid input,
+.field.invalid select,
+.field.invalid textarea {
+    border-color: var(--color-error);
+}
+
+.field .err-msg {
+    font-size: 12px;
+    color: var(--color-error);
+    display: none;
+}
+
+.field.invalid .err-msg {
+    display: block;
+}
+
+/* Chips (checkbox grid) */
+.chip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 10px;
+}
+
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    cursor: pointer;
+    transition: all var(--transition);
+    font-size: 14px;
+    user-select: none;
+}
+
+.chip:hover {
+    border-color: var(--color-primary-light);
+}
+
+.chip input {
+    accent-color: var(--color-primary);
+    width: 16px;
+    height: 16px;
+}
+
+.chip.checked {
+    background: rgba(139, 30, 77, 0.06);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+/* Radio cards */
+.radio-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+}
+
+.radio-card {
+    padding: 18px 14px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all var(--transition);
+}
+
+.radio-card:hover {
+    border-color: var(--color-primary-light);
+}
+
+.radio-card input {
+    display: none;
+}
+
+.radio-card:has(input:checked) {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+}
+
+/* Upload */
+.upload-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-4);
+}
+
+.upload-tile {
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    background: var(--color-bg);
+    text-align: center;
+}
+
+.upload-tile label {
+    display: block;
+    cursor: pointer;
+    font-weight: 500;
+    color: var(--color-primary);
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    transition: background var(--transition);
+}
+
+.upload-tile label:hover {
+    background: rgba(139, 30, 77, 0.08);
+}
+
+.upload-tile input[type=file] {
+    display: block;
+    margin: 8px auto 0;
+    font-size: 12px;
+}
+
+.preview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+    justify-content: center;
+}
+
+.preview img {
+    width: 84px;
+    height: 84px;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Wizard nav */
+.wizard-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--color-border);
+}
+
+.wizard-nav .btn-primary,
+.wizard-nav .btn-gold {
+    margin-left: auto;
+}

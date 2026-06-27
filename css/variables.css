@@ -1,0 +1,40 @@
+/* Design tokens for Elegance CRM */
+:root {
+    --color-primary: #8B1E4D;
+    --color-primary-dark: #6f1740;
+    --color-primary-light: #b34a78;
+    --color-secondary: #D4AF37;
+    --color-secondary-dark: #b8941f;
+    --color-bg: #F8F8FA;
+    --color-card: #FFFFFF;
+    --color-text: #1f2330;
+    --color-muted: #6b7280;
+    --color-border: #e6e6ec;
+    --color-success: #15803d;
+    --color-error: #b91c1c;
+    --color-warning: #b45309;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
+
+    --shadow-sm: 0 1px 2px rgba(20, 22, 34, 0.06);
+    --shadow-md: 0 4px 12px rgba(20, 22, 34, 0.08);
+    --shadow-lg: 0 18px 40px rgba(20, 22, 34, 0.12);
+
+    --font-base: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-10: 40px;
+
+    --sidebar-w: 280px;
+    --header-h: 68px;
+    --transition: 180ms ease;
+}

@@ -1,0 +1,64 @@
+/* Global tweaks & utilities (loaded last) */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d4d6dd;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #b8bbc4;
+}
+
+button {
+    font-family: inherit;
+}
+
+a {
+    color: var(--color-primary);
+}
+
+/* Step transition */
+.step {
+    animation: fade-in 240ms ease both;
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Print-safety for review */
+@media print {
+
+    .sidebar,
+    .header,
+    .progress-wrap,
+    .wizard-nav,
+    .fab,
+    .footer {
+        display: none !important;
+    }
+
+    .content {
+        padding: 0;
+    }
+
+    .card {
+        box-shadow: none;
+    }
+}

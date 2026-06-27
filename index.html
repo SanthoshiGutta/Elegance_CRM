@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Elegance Sales CRM - Internal tool for boutique visits" />
+    <title>Elegance Sales CRM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/forms.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+    <!-- App shell -->
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar__brand">
+                <div class="brand-logo">E</div>
+                <div class="brand-text">
+                    <h1>Elegance</h1>
+                    <span>Sales CRM</span>
+                </div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Wizard steps">
+                <ol class="step-list" id="stepList">
+                    <!-- populated by JS -->
+                </ol>
+            </nav>
+
+            <div class="sidebar__footer">
+                <p>v1.0 &middot; Internal Use</p>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <div class="main">
+            <!-- Sticky Header -->
+            <header class="header">
+                <button class="icon-btn header__menu" id="menuToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+                <div class="header__title">
+                    <h2 id="currentStepTitle">Visit Information</h2>
+                    <p id="currentStepSubtitle">Step 1 of 10</p>
+                </div>
+                <div class="header__actions">
+                    <span class="autosave-indicator" id="autosaveIndicator" title="Auto-saved">Saved</span>
+                    <button class="btn btn-ghost" id="resetBtn">Reset</button>
+                </div>
+            </header>
+
+            <!-- Progress -->
+            <div class="progress-wrap">
+                <div class="progress-bar">
+                    <div class="progress-bar__fill" id="progressFill"></div>
+                </div>
+                <span class="progress-label" id="progressLabel">10%</span>
+            </div>
+
+            <!-- Form container -->
+            <main class="content">
+                <form id="crmForm" class="card form-card" novalidate autocomplete="off">
+
+                    <!-- Step 1 -->
+                    <section class="step" data-step="1">
+                        <h3 class="step__heading">Visit Information</h3>
+                        <p class="step__desc">Basic context about today's boutique visit.</p>
+                        <div class="grid grid-2">
+                            <div class="field">
+                                <label for="visitDate">Visit Date <span class="req">*</span></label>
+                                <input type="date" id="visitDate" name="visitDate" required />
+                            </div>
+                            <div class="field">
+                                <label for="salesExecutive">Sales Executive Name <span class="req">*</span></label>
+                                <input type="text" id="salesExecutive" name="salesExecutive" placeholder="Full name"
+                                    required />
+                            </div>
+                            <div class="field">
+                                <label for="visitType">Visit Type <span class="req">*</span></label>
+                                <select id="visitType" name="visitType" required>
+                                    <option value="">Select type</option>
+                                    <option>First Visit</option>
+                                    <option>Follow-up</option>
+                                    <option>Demo</option>
+                                    <option>Onboarding</option>
+                                    <option>Support</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="meetingDuration">Meeting Duration (minutes)</label>
+                                <input type="number" id="meetingDuration" name="meetingDuration" min="0"
+                                    placeholder="e.g. 45" />
+                            </div>
+                            <div class="field field--full">
+                                <label for="visitNotes">Notes <small class="muted">(<span class="char-count"
+                                            data-target="visitNotes">0</span>/500)</small></label>
+                                <textarea id="visitNotes" name="visitNotes" rows="3" maxlength="500"
+                                    data-counter></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 2 -->
+                    <section class="step" data-step="2" hidden>
+                        <h3 class="step__heading">Boutique Details</h3>
+                        <p class="step__desc">Identify the boutique and primary contacts.</p>
+                        <div class="grid grid-2">
+                            <div class="field"><label for="boutiqueName">Boutique Name <span
+                                        class="req">*</span></label><input type="text" id="boutiqueName"
+                                    name="boutiqueName" required /></div>
+                            <div class="field"><label for="ownerName">Owner Name <span
+                                        class="req">*</span></label><input type="text" id="ownerName" name="ownerName"
+                                    required /></div>
+                            <div class="field"><label for="phone">Phone <span class="req">*</span></label><input
+                                    type="tel" id="phone" name="phone" placeholder="10-digit number" required /></div>
+                            <div class="field"><label for="whatsapp">WhatsApp</label><input type="tel" id="whatsapp"
+                                    name="whatsapp" /></div>
+                            <div class="field"><label for="email">Email</label><input type="email" id="email"
+                                    name="email" placeholder="name@example.com" /></div>
+                            <div class="field"><label for="city">City <span class="req">*</span></label><input
+                                    type="text" id="city" name="city" required /></div>
+                            <div class="field field--full"><label for="address">Address</label><textarea id="address"
+                                    name="address" rows="2"></textarea></div>
+                            <div class="field"><label for="instagram">Instagram</label><input type="text" id="instagram"
+                                    name="instagram" placeholder="@handle or URL" /></div>
+                            <div class="field"><label for="facebook">Facebook</label><input type="text" id="facebook"
+                                    name="facebook" /></div>
+                            <div class="field field--full"><label for="website">Website</label><input type="url"
+                                    id="website" name="website" placeholder="https://" /></div>
+                        </div>
+                    </section>
+
+                    <!-- Step 3 -->
+                    <section class="step" data-step="3" hidden>
+                        <h3 class="step__heading">Business Information</h3>
+                        <div class="grid grid-2">
+                            <div class="field"><label for="yearsInBusiness">Years in Business</label><input
+                                    type="number" id="yearsInBusiness" name="yearsInBusiness" min="0" /></div>
+                            <div class="field"><label for="employees">Number of Employees</label><input type="number"
+                                    id="employees" name="employees" min="0" /></div>
+                            <div class="field"><label for="tailors">Number of Tailors</label><input type="number"
+                                    id="tailors" name="tailors" min="0" /></div>
+                            <div class="field">
+                                <label for="manufacturing">Manufacturing Facility</label>
+                                <select id="manufacturing" name="manufacturing">
+                                    <option value="">Select</option>
+                                    <option>In-house</option>
+                                    <option>Outsourced</option>
+                                    <option>Both</option>
+                                    <option>None</option>
+                                </select>
+                            </div>
+                            <div class="field"><label for="monthlyOrders">Monthly Orders</label><input type="number"
+                                    id="monthlyOrders" name="monthlyOrders" min="0" /></div>
+                            <div class="field"><label for="aov">Average Order Value (₹)</label><input type="number"
+                                    id="aov" name="aov" min="0" /></div>
+                            <div class="field"><label for="deliveryTime">Delivery Time</label><input type="text"
+                                    id="deliveryTime" name="deliveryTime" placeholder="e.g. 7-10 days" /></div>
+                            <div class="field"><label for="peakSeason">Peak Season</label><input type="text"
+                                    id="peakSeason" name="peakSeason" placeholder="e.g. Diwali, Wedding" /></div>
+                        </div>
+                    </section>
+
+                    <!-- Step 4 -->
+                    <section class="step" data-step="4" hidden>
+                        <h3 class="step__heading">Product Categories</h3>
+                        <p class="step__desc">Select all that apply.</p>
+                        <div class="chip-grid" id="productCategories">
+                            <!-- generated -->
+                        </div>
+                    </section>
+
+                    <!-- Step 5 -->
+                    <section class="step" data-step="5" hidden>
+                        <h3 class="step__heading">Technology &amp; Digital Presence</h3>
+                        <div class="chip-grid" id="techPresence"></div>
+                    </section>
+
+                    <!-- Step 6 -->
+                    <section class="step" data-step="6" hidden>
+                        <h3 class="step__heading">Business Challenges</h3>
+                        <div class="chip-grid" id="challenges"></div>
+                        <div class="grid grid-1" style="margin-top:1rem">
+                            <div class="field"><label for="challengeDescription">Challenge Description <small
+                                        class="muted">(<span class="char-count"
+                                            data-target="challengeDescription">0</span>/800)</small></label><textarea
+                                    id="challengeDescription" name="challengeDescription" rows="4" maxlength="800"
+                                    data-counter></textarea></div>
+                            <div class="field"><label for="execNotes">Sales Executive Notes <small class="muted">(<span
+                                            class="char-count"
+                                            data-target="execNotes">0</span>/800)</small></label><textarea
+                                    id="execNotes" name="execNotes" rows="4" maxlength="800" data-counter></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 7 -->
+                    <section class="step" data-step="7" hidden>
+                        <h3 class="step__heading">Elegance Presentation</h3>
+                        <p class="step__desc">Topics covered during the presentation.</p>
+                        <div class="chip-grid" id="presentation"></div>
+                        <div class="field" style="margin-top:1rem"><label for="ownerQuestions">Questions Asked by
+                                Boutique Owner</label><textarea id="ownerQuestions" name="ownerQuestions"
+                                rows="4"></textarea></div>
+                    </section>
+
+                    <!-- Step 8 -->
+                    <section class="step" data-step="8" hidden>
+                        <h3 class="step__heading">Boutique Feedback</h3>
+                        <div class="radio-row">
+                            <label class="radio-card"><input type="radio" name="interestLevel"
+                                    value="Interested" /><span>Interested</span></label>
+                            <label class="radio-card"><input type="radio" name="interestLevel"
+                                    value="Maybe" /><span>Maybe</span></label>
+                            <label class="radio-card"><input type="radio" name="interestLevel"
+                                    value="Not Interested" /><span>Not Interested</span></label>
+                        </div>
+                        <div class="grid grid-1" style="margin-top:1rem">
+                            <div class="field"><label for="reason">Reason</label><textarea id="reason" name="reason"
+                                    rows="3"></textarea></div>
+                            <div class="field"><label for="featuresRequested">Features Requested</label><textarea
+                                    id="featuresRequested" name="featuresRequested" rows="3"></textarea></div>
+                            <div class="field"><label for="additionalFeedback">Additional Feedback</label><textarea
+                                    id="additionalFeedback" name="additionalFeedback" rows="3"></textarea></div>
+                            <div class="field"><label for="followupNotes">Follow-up Notes</label><textarea
+                                    id="followupNotes" name="followupNotes" rows="3"></textarea></div>
+                        </div>
+                    </section>
+
+                    <!-- Step 9 -->
+                    <section class="step" data-step="9" hidden>
+                        <h3 class="step__heading">Document Upload</h3>
+                        <p class="step__desc">Images only (JPG/PNG/WEBP), max 2MB each.</p>
+                        <div class="upload-grid">
+                            <div class="upload-tile" data-upload="boutiqueLogo"><label>Boutique Logo<input type="file"
+                                        accept="image/*" data-upload-input="boutiqueLogo" /></label>
+                                <div class="preview" data-preview="boutiqueLogo"></div>
+                            </div>
+                            <div class="upload-tile" data-upload="visitingCard"><label>Visiting Card<input type="file"
+                                        accept="image/*" data-upload-input="visitingCard" /></label>
+                                <div class="preview" data-preview="visitingCard"></div>
+                            </div>
+                            <div class="upload-tile" data-upload="catalogue"><label>Catalogue<input type="file"
+                                        accept="image/*" data-upload-input="catalogue" /></label>
+                                <div class="preview" data-preview="catalogue"></div>
+                            </div>
+                            <div class="upload-tile" data-upload="productImages"><label>Product Images<input type="file"
+                                        accept="image/*" multiple data-upload-input="productImages" /></label>
+                                <div class="preview" data-preview="productImages"></div>
+                            </div>
+                            <div class="upload-tile" data-upload="priceList"><label>Price List<input type="file"
+                                        accept="image/*" data-upload-input="priceList" /></label>
+                                <div class="preview" data-preview="priceList"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Step 10 -->
+                    <section class="step" data-step="10" hidden>
+                        <h3 class="step__heading">Review &amp; Submit</h3>
+                        <p class="step__desc">Verify all the information before submitting.</p>
+                        <div id="reviewContainer" class="review"></div>
+                    </section>
+
+                    <!-- Wizard nav -->
+                    <div class="wizard-nav">
+                        <button type="button" class="btn btn-ghost" id="prevBtn">&larr; Previous</button>
+                        <button type="button" class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+                        <button type="button" class="btn btn-gold" id="submitBtn" hidden>Submit Visit</button>
+                    </div>
+                </form>
+            </main>
+
+            <footer class="footer">
+                <p>&copy; <span id="year"></span> Elegance Fashion Marketplace &middot; Sales CRM</p>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Floating save -->
+    <button class="fab" id="fabSave" title="Save draft">&#128190;</button>
+
+    <!-- Modals -->
+    <div class="modal" id="confirmModal" hidden>
+        <div class="modal__panel">
+            <h3>Submit this visit?</h3>
+            <p>Once submitted, the record will be stored in Google Sheets. You can review again before confirming.</p>
+            <div class="modal__actions">
+                <button class="btn btn-ghost" data-close>Cancel</button>
+                <button class="btn btn-primary" id="confirmSubmit">Yes, submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="successModal" hidden>
+        <div class="modal__panel">
+            <div class="modal__icon success">&#10003;</div>
+            <h3>Submitted successfully</h3>
+            <p>The visit has been recorded in Google Sheets.</p>
+            <div class="modal__actions">
+                <button class="btn btn-primary" id="successOk">Start new visit</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="errorModal" hidden>
+        <div class="modal__panel">
+            <div class="modal__icon error">!</div>
+            <h3>Something went wrong</h3>
+            <p id="errorMessage">Unable to submit. Please check your connection and try again.</p>
+            <div class="modal__actions">
+                <button class="btn btn-ghost" data-close>Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading" id="loading" hidden>
+        <div class="spinner"></div>
+        <p>Submitting...</p>
+    </div>
+
+    <!-- Scripts (ordered) -->
+    <script src="js/config.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/autosave.js"></script>
+    <script src="js/upload.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/google-sheet.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+@media (max-width: 960px) {
+    .app {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 280px;
+        transform: translateX(-100%);
+        transition: transform var(--transition);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .header__menu {
+        display: grid;
+    }
+}
+
+@media (max-width: 720px) {
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .radio-row {
+        grid-template-columns: 1fr;
+    }
+
+    .content {
+        padding: var(--space-4);
+    }
+
+    .card {
+        padding: var(--space-4);
+    }
+
+    .header {
+        padding: 0 var(--space-4);
+    }
+
+    .progress-wrap {
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .header__actions .btn {
+        display: none;
+    }
+
+    .review__row {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+
+    .review__row strong {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .wizard-nav {
+        flex-direction: column-reverse;
+    }
+
+    .wizard-nav .btn {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .fab {
+        bottom: 16px;
+        right: 16px;
+    }
+}
+
+@media (max-width: 420px) {
+    .brand-text h1 {
+        font-size: 16px;
+    }
+
+    .step__heading {
+        font-size: 17px;
+    }
+}
